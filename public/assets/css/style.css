@@ -1,0 +1,223 @@
+/* basic reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #111625;
+    color: #ffffff;
+    line-height: 1.5;
+}
+
+/* text styling */
+h1 {
+    font-size: 4rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+h2 {
+  /* orange header color */
+    color: #E88A34; 
+    font-size: 1rem;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    letter-spacing: 0.5px;
+}
+
+p, li, .demo-value {
+    font-size: 0.95rem;
+    color: #e0e0e0;
+}
+
+/* custom list bullets */
+ul {
+    list-style: none;
+    padding-left: 1rem;
+}
+
+ul li {
+    position: relative;
+    margin-bottom: 1rem;
+}
+
+ul li::before {
+    content: "•";
+    /* lime green bullets */
+    color: #92C146;
+    position: absolute;
+    left: -1rem;
+    font-size: 1.2rem;
+    line-height: 1.2;
+}
+
+/* mobile layout setup */
+.persona-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* left column with photo */
+.persona-photo {
+    position: relative; 
+    min-height: 60vh;
+    display: flex;
+    align-items: flex-end; 
+    justify-content: center; 
+    padding: 3rem 2rem;
+    overflow: hidden; 
+}
+
+.persona-photo .bg-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    z-index: 1; 
+}
+
+.persona-photo::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background-image: linear-gradient(to top, rgba(17,22,37,0.95) 0%, rgba(17,22,37,0) 100%);
+    z-index: 2; 
+    pointer-events: none;
+}
+
+.photo-text {
+    position: relative; 
+    z-index: 3; 
+    text-align: center;
+    width: 100%;
+}
+
+.photo-text p {
+    font-style: italic;
+    font-size: 1.2rem;
+    max-width: 300px;
+    margin: 0 auto; 
+}
+
+/* right side details */
+.persona-details {
+    /* removed padding here so bg bleeds to the edges */
+    display: flex;
+    flex-direction: column;
+}
+
+/* top row info */
+.top-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    /* lighter background */
+    background-color: #1a2238;
+    padding: 3rem 2rem; 
+}
+
+.demographics-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.demo-item {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 0.5rem 0;
+}
+
+.literacy-item {
+    border-bottom: none;
+    align-items: center;
+}
+
+.demo-label {
+    font-style: italic;
+    color: #a0a0a0;
+}
+
+.literacy-dots {
+    display: flex;
+    gap: 0.3rem;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #333;
+}
+
+.dot.active {
+  /* lime green active dots */
+    background-color: #92C146; 
+}
+
+/* bottom grid stuff */
+.content-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    /* bumped the top padding for mobile spacing */
+    padding: 4rem 2rem 2rem 2rem; 
+}
+
+.info-block {
+    margin-bottom: 2.5rem;
+}
+
+/* desktop styles */
+@media (min-width: 900px) {
+    .persona-container {
+        flex-direction: row;
+    }
+
+    .persona-photo {
+      /* make photo 35 percent wide */
+        flex: 0 0 35%; 
+        min-height: 100vh;
+    }
+
+    .persona-details {
+        flex: 1;
+        justify-content: center;
+    }
+
+    .top-row {
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 4rem;
+        padding: 4rem; 
+    }
+
+    .about-section {
+        flex: 1;
+    }
+
+    .demographics-section {
+        flex: 1;
+    }
+
+    .content-grid {
+        flex-direction: row;
+        gap: 4rem;
+        /* even padding on desktop */
+        padding: 4rem; 
+    }
+
+    .grid-column {
+        flex: 1;
+    }
+}
